@@ -1,17 +1,17 @@
 {
-  "author": "Ginsu original, v4 fix",
-  "repoName": "KillControl v4 (15 Pro Max)",
+  "author": "Ginsu original, v5 fix",
+  "repoName": "KillControl v5 (15 Pro Max)",
   "tweaks": [
     {
-      "author": "Ginsu original, v4 fix",
-      "description": "Drag down on any card in the app switcher to close every running app. Cyanide, LiveContainer, lara and SideStore stay open. Gated to switcher visibility, self-disables after firing, running apps only, full cleanup of older versions. Keep Cyanide in the background while on. After a reboot, Confirm does not re-run repo tweaks in Cyanide Beta 7: uninstall and reinstall, or tap Update. To remove it, uninstall it and respring.",
+      "author": "Ginsu original, v5 fix",
+      "description": "Drag down on any card in the app switcher to close every app. Cyanide, LiveContainer, lara and SideStore stay open. Gated to switcher visibility, shorter drag than original, full cleanup of older versions. Keep Cyanide in the background while on. After a reboot, Confirm does not re-run repo tweaks in Cyanide Beta 7: uninstall and reinstall, or tap Update. To remove it, uninstall it and respring.",
       "id": "com.killcontrol.v2.15promax",
       "maxIOS": "27.x",
       "minIOS": "27.0",
-      "name": "KillControl v4 (15 Pro Max)",
-      "scriptURL": "https://raw.githubusercontent.com/Kyonko17/cyanide-repo/main/KillControl-v4.js",
+      "name": "KillControl v5 (15 Pro Max)",
+      "scriptURL": "https://raw.githubusercontent.com/Kyonko17/cyanide-repo/main/KillControl-v5.js",
       "symbol": "xmark.app",
-      "version": "4.0.0"
+      "version": "5.0.0"
     }
   ]
 }
