@@ -12,6 +12,17 @@
       "scriptURL": "https://raw.githubusercontent.com/Kyonko17/cyanide-repo/main/KillControl-v5.js",
       "symbol": "xmark.app",
       "version": "5.0.0"
+    },
+    {
+      "author": "Kyonko17 (with Muse)",
+      "description": "Tap the top-left status bar clock to show today's date with weekday, e.g. 12月30日(水). The clock text is replaced until the system updates it again (within about a minute). Date is fixed at install time, so reinstall or Update after midnight. Keep Cyanide in the background while on. After a reboot, Confirm does not re-run repo tweaks in Cyanide Beta 7: uninstall and reinstall, or tap Update. To remove it, uninstall it and respring. Note: QuickLoader runs one JS tweak at a time, so this may replace KillControl as the active package.",
+      "id": "com.tapdate.v1.15promax",
+      "maxIOS": "27.x",
+      "minIOS": "27.0",
+      "name": "TapDate v1 (15 Pro Max)",
+      "scriptURL": "https://raw.githubusercontent.com/Kyonko17/cyanide-repo/main/TapDate-v1.js",
+      "symbol": "calendar",
+      "version": "1.0.0"
     }
   ]
 }
