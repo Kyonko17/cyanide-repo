@@ -15,14 +15,14 @@
     },
     {
       "author": "Kyonko17 (with Muse)",
-      "description": "Tap the top-left status bar clock to show today's date with weekday, e.g. 12月30日(水). v2 fixes v1 (no _UIStatusBarStringView on iOS 27): looks for STUIStatusBarStringView and any HH:MM text view under statusBar and all windows, dumps the view hierarchy to the log, and falls back to a date overlay label on the status bar foreground view. Date is fixed at install time, so reinstall or Update after midnight. Keep Cyanide in the background while on. After a reboot, Confirm does not re-run repo tweaks in Cyanide Beta 7: uninstall and reinstall, or tap Update. To remove it, uninstall it and respring. Note: QuickLoader runs one JS tweak at a time, so this may replace KillControl as the active package.",
+      "description": "Tap the status bar clock on the HOME SCREEN to show today's date with weekday, e.g. 12月30日(水), with a buzz. v3 fixes v2 (ON but tap did nothing): r_msg2 does not decode NSString contents, so v2 could not identify the clock and never walked status-bar windows; v3 identifies the clock by text length + isEqualToString: against the current time, attaches taps to the foreground container, status bar root and every string view, and enables userInteractionEnabled on the whole superview chain. Buzz without date means setText: is not visible on these views; no buzz means touches are not reaching SpringBoard's status bar. Date is fixed at install time, so reinstall or Update after midnight. Keep Cyanide in the background while on. After a reboot, Confirm does not re-run repo tweaks in Cyanide Beta 7: uninstall and reinstall, or tap Update. To remove it, uninstall it and respring. Note: QuickLoader runs one JS tweak at a time, so this may replace KillControl as the active package.",
       "id": "com.tapdate.v1.15promax",
       "maxIOS": "27.x",
       "minIOS": "27.0",
-      "name": "TapDate v2 (15 Pro Max)",
-      "scriptURL": "https://raw.githubusercontent.com/Kyonko17/cyanide-repo/main/TapDate-v2.js",
+      "name": "TapDate v3 (15 Pro Max)",
+      "scriptURL": "https://raw.githubusercontent.com/Kyonko17/cyanide-repo/main/TapDate-v3.js",
       "symbol": "calendar",
-      "version": "2.0.0"
+      "version": "3.0.0"
     }
   ]
 }
