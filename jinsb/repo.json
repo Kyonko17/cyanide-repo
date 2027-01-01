@@ -4,12 +4,12 @@
   "packages": [
     {
       "id": "com.kyonko17.linehideread",
-      "name": "LINE既読無視",
-      "version": "0.12.0",
+      "name": "❌ LINE既読無視",
+      "version": "0.12.1",
       "author": "Shiro",
       "section": "Apps",
       "app": "jp.naver.line",
-      "description": "LINEの既読送信 sendChatChecked を監視し、内部クラスを探る実験版 v0.2。",
+      "description": "【まだ使用できません】調査中の探査版です。入れても既読は止まりません。\nLINEの既読送信 sendChatChecked を監視し、内部クラスを探る実験版 v0.2。",
       "prefs": [
         {
           "key": "block",
