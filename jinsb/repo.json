@@ -107,6 +107,16 @@
         }
       ],
       "script": "\nfunction responds(o, s) { if (!o) return false; try { return !!o.call(\"respondsToSelector:\", s); } catch (e) { return false; } }\nlet last = 0;\nfunction unlock() {\n  if (!pref(\"enabled\")) return;\n  const now = Date.now(); if (now - last < 1500) return; last = now;\n  let d = Number(pref(\"delay\")); if (!(d >= 0)) d = 0.6; if (d > 3) d = 3;\n  after(d, () => {\n    try {\n      const C = cls(\"SBLockScreenManager\"); if (!C) return;\n      const ls = C.call(\"sharedInstance\"); if (!ls) return;\n      if (responds(ls, \"_attemptUnlockWithPasscode:mesa:finishUIUnlock:completion:\")) ls.call(\"_attemptUnlockWithPasscode:mesa:finishUIUnlock:completion:\", null, true, true, null);\n      else if (responds(ls, \"attemptUnlockWithMesa\")) ls.call(\"attemptUnlockWithMesa\");\n    } catch (e) { log(\"unlock: \" + e); }\n  });\n}\nhook(\"SBUIBiometricResource\", \"_setAuthenticated:\", (self, orig, authed) => { orig(authed); if (authed) unlock(); });\nhook(\"SBLockScreenManager\", \"biometricAuthenticationCoordinator:handleIdentityMatchSuccess:\", (self, orig, c, ok) => { orig(c, ok); unlock(); });\nlog(\"started\");\n"
+    },
+    {
+      "id": "com.johndie.nohomebar.ja",
+      "name": "No Home Bar（日本語）",
+      "version": "1.1.0-ja1",
+      "author": "Jond_ie / 日本語化 Shiro",
+      "section": "システム",
+      "description": "ホームバーを全消し。ロック画面も含む。下から上スワイプはそのまま使える。同系統のホームバー系tweakは1つだけ有効に。",
+      "prefs": [],
+      "script": "// No Home Bar for jinsb, iOS 27: hides the home indicator. The swipe up gesture is not part of the bar and still works.\n//\n// SpringBoard keeps a list of reasons to hide each bar and asks it on every update, so the tweak adds a reason of its\n// own. The Lock Screen has a separate bar, which is hidden as a view.\nconst VERSION = \"1.1.0-zh1\";\nconst REASON = \"com.johndie.nohomebar\";\nconst setHidden = (bar, hidden) => bar.call(\"setHidden:forReason:withAnimationSettings:\", hidden, REASON, null);\nlet on = true;\nconst LOCK = \"CSHomeAffordanceView\", CONTROLLER = \"CSHomeAffordanceViewController\";\nfunction applyAll() {\n  const bars = views(\"SBHomeGrabberView\"), lock = views(LOCK);\n  for (const bar of bars) setHidden(bar, on);\n  for (const bar of lock) bar.setHidden_(on);\n  return `${bars.length} bars and ${lock.length} on the Lock Screen`;\n}\nfunction hideLock(self) { const bar = self.call(\"homeAffordanceView\"); if (bar) bar.setHidden_(on); }\n\nhook(\"SBHomeGrabberView\", \"didMoveToWindow\", (self, orig) => { orig(); setHidden(self, on); });      // every app has a new bar\nhook(CONTROLLER, \"viewDidLoad\", (self, orig) => { orig(); hideLock(self); });\nhook(CONTROLLER, \"viewDidAppear:\", (self, orig) => { orig(); hideLock(self); });\nonSwitch(value => { on = !!value; applyAll(); });\nafter(1, () => log(\"No Home Bar\", VERSION, \"ready,\", \"hidden:\", applyAll()));\n"
     }
   ],
   "icon": "icon.png"
