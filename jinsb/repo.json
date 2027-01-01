@@ -1,6 +1,6 @@
 {
   "name": "Kyonko17 Tweak",
-  "description": "Kyonko17のjinsb tweak置き場。LINE既読無視（開発中）、ペースト許可アラート消し、AppDataパネル日本語版。",
+  "description": "Kyonko17のjinsb tweak置き場。日本語で使えるtweakを置いています。",
   "packages": [
     {
       "id": "com.kyonko17.linehideread",
