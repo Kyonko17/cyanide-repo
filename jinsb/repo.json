@@ -196,7 +196,7 @@
   {
    "id": "com.kyonko17.homelayout",
    "name": "ホームレイアウト",
-   "version": "1.1.0",
+   "version": "1.2.0",
    "author": "Sirosinthc",
    "description": "ホーム画面の列数・行数・アイコンサイズ・余白、Dockのアイコン数とサイズ、ラベル非表示、Dockの枠（背景）非表示、Dock上のページのドットと検索ボタンの非表示をひとつで設定できます。Atria Lite（Skylo）とHide Dock Background／Hide Page Dots（Cyanide移植）の統合版です。",
    "section": "ホーム画面",
@@ -210,7 +210,7 @@
      "key": "columns",
      "title": "列数",
      "kind": "choice",
-     "default": "5",
+     "default": "Default",
      "options": [
       "Default",
       "3",
@@ -224,7 +224,7 @@
      "key": "rows",
      "title": "行数",
      "kind": "choice",
-     "default": "7",
+     "default": "Default",
      "options": [
       "Default",
       "3",
@@ -240,7 +240,7 @@
      "key": "size",
      "title": "アイコンサイズ（%）",
      "kind": "slider",
-     "default": 95,
+     "default": 100,
      "min": 40,
      "max": 150,
      "step": 1
@@ -249,7 +249,7 @@
      "key": "labels",
      "title": "アプリ名を隠す",
      "kind": "switch",
-     "default": true
+     "default": false
     },
     {
      "key": "top",
@@ -316,7 +316,7 @@
      "key": "greeting",
      "title": "1ページ目の挨拶",
      "kind": "switch",
-     "default": true
+     "default": false
     },
     {
      "key": "name",
@@ -358,7 +358,7 @@
      "key": "weather",
      "title": "天気アイコン",
      "kind": "switch",
-     "default": true
+     "default": false
     },
     {
      "key": "city",
